@@ -18,7 +18,6 @@ export function OnBroadcast(Listen: (Message: string) => void): () => void {
 
 const Openers = new Set<(Place: string, Chat: string) => boolean>();
 
-// Each connected editor window registers here; OpenChatIn asks the window(s) showing a place to open a chat in their panel.
 export function OnOpenChat(Listen: (Place: string, Chat: string) => boolean): () => void {
   Openers.add(Listen);
 

@@ -33,7 +33,6 @@ end
 const Client = {}
 
 Client.OpenChat = nil :: (() -> string?)?
--- Set by the chat store: opens a chat in this panel when the bridge asks (POST /studio/open for this window's place).
 Client.OnOpenChat = nil :: ((string) -> ())?
 
 const Boot = game:GetService("HttpService"):GenerateGUID(false)

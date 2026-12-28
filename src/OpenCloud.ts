@@ -37,6 +37,25 @@ export type OpenCloudCall = {
   wait?: boolean;
 };
 
+const UploadTypes: Record<string, string> = {
+  ".glb": "model/gltf-binary",
+  ".gltf": "model/gltf+json",
+  ".fbx": "model/fbx",
+  ".rbxm": "model/x-rbxm",
+  ".rbxmx": "model/x-rbxm",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".bmp": "image/bmp",
+  ".tga": "image/tga",
+  ".mp3": "audio/mpeg",
+  ".ogg": "audio/ogg",
+  ".wav": "audio/wav",
+  ".flac": "audio/flac",
+  ".mp4": "video/mp4",
+  ".mov": "video/mov",
+};
+
 function OperationUrl(Called: URL, Operation: string): URL {
   const Segments = Called.pathname.split("/").filter(Boolean);
   const First = Operation.replace(/^\//, "").split("/")[0];
@@ -118,7 +137,7 @@ export async function CallOpenCloud(Given: OpenCloudCall): Promise<string> {
 
     for (const [Name, File] of Object.entries(Call.files || {})) {
       try {
-        Form.append(Name, new Blob([fs.readFileSync(File)]), path.basename(File));
+        Form.append(Name, new Blob([fs.readFileSync(File)], {type: UploadTypes[path.extname(File).toLowerCase()] || "application/octet-stream"}), path.basename(File));
       } catch (Trouble) {
         return `Could not read ${File} to upload: ${(Trouble as Error).message}`;
       }

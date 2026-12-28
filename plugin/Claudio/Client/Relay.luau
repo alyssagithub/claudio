@@ -83,7 +83,7 @@ function Relay.Serve()
 			return false, "That request was already made"
 		end
 
-		const Bridge = `http://127.0.0.1:{Settings.Get("Port")()}/`
+		const Bridge = `http://localhost:{Settings.Get("Port")()}/`
 
 		if typeof(Url) ~= "string" or Url:sub(1, #Bridge) ~= Bridge then
 			return false, "That address is not the local bridge"

@@ -14,7 +14,7 @@ Link.Parent = ReplicatedStorage
 const function Send(Name: string, Description: string): (boolean, string)
 	const Ok, Result = pcall(function()
 		return HttpService:RequestAsync({
-			Url = `http://127.0.0.1:{tonumber("{{Port}}") or 47225}/picker`,
+			Url = `http://localhost:{tonumber("{{Port}}") or 47225}/picker`,
 			Method = "POST",
 			Headers = {
 				["Content-Type"] = "application/json",

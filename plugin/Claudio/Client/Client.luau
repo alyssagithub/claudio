@@ -13,7 +13,7 @@ const HttpService = game:GetService("HttpService")
 const StudioService = game:GetService("StudioService")
 
 const function BaseUrl(): string
-	return `http://127.0.0.1:{Settings.Get("Port")()}`
+	return `http://localhost:{Settings.Get("Port")()}`
 end
 
 const function Checked(Ok: boolean, Result: any, Schema: any): (boolean, any)
@@ -187,7 +187,7 @@ function Client.WatchSocket(OnJob: (any) -> ())
 
 	const Made, Opened = pcall(function(): WebStreamClient
 		return HttpService:CreateWebStreamClient(Enum.WebStreamClientType.WebSocket, {
-			Url = `ws://127.0.0.1:{Settings.Get("Port")()}/studio/socket?boot={Boot}&place={HttpService:UrlEncode(GetPlaceName())}`,
+			Url = `ws://localhost:{Settings.Get("Port")()}/studio/socket?boot={Boot}&place={HttpService:UrlEncode(GetPlaceName())}`,
 			Headers = {["X-Claudio-Token"] = Settings.Token()},
 		})
 	end)

@@ -51,7 +51,7 @@ task.spawn(function()
 end)
 
 const BuildKey = "{{BuildKey}}"
-const Base = `http://127.0.0.1:{tonumber("{{Port}}") or 47225}`
+const Base = `http://localhost:{tonumber("{{Port}}") or 47225}`
 
 const Remote = Instance.new("RemoteEvent")
 

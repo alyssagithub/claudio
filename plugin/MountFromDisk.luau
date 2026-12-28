@@ -3,7 +3,7 @@ const EncodingService = game:GetService("EncodingService")
 const SerializationService = game:GetService("SerializationService")
 
 const SaveInstead = false
-const Base = `http://127.0.0.1:{plugin:GetSetting("Claudio_Port") or 47225}`
+const Base = `http://localhost:{plugin:GetSetting("Claudio_Port") or 47225}`
 const Headers = {
 	["Content-Type"] = "application/json",
 	["X-Claudio-Token"] = plugin:GetSetting("Claudio_BridgeToken") or "",
